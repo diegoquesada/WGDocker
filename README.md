@@ -23,7 +23,12 @@ sudo chown -R 1883:1883 mqtt5/log
 ```
 2. Generate and copy a valid pwfile to mqtt5/config
 3. Generate and copy the .env file containing environment variable definitions
-4. docker compose up
+4. (Optional if using https for Grafana) Generate a certificate and key, copy cert into grafana/certs, and set permissions:
+sudo chown 472:472 grafana/certs/grafana.crt
+sudo chown 472:472 grafana/certs/grafana.key
+sudo chmod 600 grafana/certs/grafana.key
+sudo chmod 644 grafana/certs/grafana.crt
+5. docker compose up
 
 ## Mosquitto
 

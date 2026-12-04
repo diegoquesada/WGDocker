@@ -3,9 +3,9 @@ providers:
   - name: 'default'
     folder: 'Main'
     type: file
-	editable: true
+    editable: true
     options:
 #      path: /var/lib/grafana/dashboards
-      path: /etc/grafana/provisioning/dashboards     
+      path: /etc/grafana/provisioning/dashboards
       foldersFromFilesStructure: true
 
