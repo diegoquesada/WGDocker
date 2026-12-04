@@ -35,10 +35,17 @@ services:
     environment:
       - GF_SECURITY_ADMIN_USER=${GF_SECURITY_ADMIN_USER}
       - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD}
+      - GF_SERVER_PROTOCOL=https
+      - GF_SERVER_CERT_FILE=/etc/grafana/certs/grafana.crt
+      - GF_SERVER_CERT_KEY=/etc/grafana/certs/grafana.key
+      - GF_SERVER_HTTP_PORT=3000
+#      - GF_SERVER_DOMAIN=claudius.local
+#      - GF_SERVER_ROOT_URL=https://claudius.local:3000
     volumes:
       - ./grafana/datasources:/etc/grafana/provisioning/datasources
       - ./grafana/dashboards:/etc/grafana/provisioning/dashboards
       - grafana_storage:/var/lib/grafana
+      - ./grafana/certs:/etc/grafana/certs:ro
     depends_on:
       - prom5
 
