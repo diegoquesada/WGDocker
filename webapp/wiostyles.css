@@ -1,0 +1,58 @@
+  :root {
+    --bg: #f3f5f4; --panel: #fff; --ink: #1c2421; --muted: #5d6a65;
+    --line: #cfd7d3; --accent: #0b6e5c; --accent-ink: #fff; --err: #b3261e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161b19; --panel: #1f2623; --ink: #e8eeeb; --muted: #94a39c;
+      --line: #35413c; --accent: #3fb59b; --accent-ink: #0d1411; --err: #f2736b;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; display: grid; place-items: center; padding: 1rem;
+    background: var(--bg); color: var(--ink);
+    font: 16px/1.5 system-ui, sans-serif;
+  }
+  main {
+    width: 100%; max-width: 28rem; padding: 1.25rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: .75rem;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  }
+  h1, #status, #publish, p { grid-column: 1 / -1; }
+  h1 { font-size: 1.1rem; }
+  h1, #status { margin-bottom: .25rem; }
+  #status { min-height: 3.5rem; border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; }
+  .msg { padding: .75rem; }
+  .error { color: var(--err); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: .5rem .75rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  tr + tr > * { border-top: 1px solid var(--line); }
+  th { width: 38%; color: var(--muted); }
+  td { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; }
+  button {
+    min-height: 4rem; font: inherit; font-weight: 600;
+    color: var(--accent-ink); background: var(--accent);
+    border: 0; border-radius: 6px; cursor: pointer;
+  }
+  label {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 4rem; padding: 0 1rem; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--line); border-radius: 6px;
+  }
+  [type=checkbox] {
+    appearance: none; position: relative; flex: none; cursor: pointer;
+    width: 2.75rem; height: 1.5rem; border-radius: 1rem; background: var(--line);
+  }
+  [type=checkbox]::after {
+    content: ""; position: absolute; top: .2rem; left: .2rem;
+    width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--panel);
+    transition: left .15s;
+  }
+  [type=checkbox]:checked { background: var(--accent); }
+  [type=checkbox]:checked::after { left: 1.45rem; }
+  [type=text] {
+    min-height: 4rem; padding: 0 1rem; font: inherit; color: var(--ink);
+    background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  }
+  p { min-height: 1.5rem; font-size: .9rem; color: var(--muted); }
