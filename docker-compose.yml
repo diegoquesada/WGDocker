@@ -57,7 +57,7 @@ services:
   web:
     image: nginx:alpine
     ports:
-      - "8080:80"
+      - "8000:80"
     volumes:
       - ./webapp:/usr/share/nginx/html:ro
 
