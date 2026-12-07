@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WioGreenhouse Control App</title>
+<link rel="stylesheet" href="wiostyles.css">
+</head>
+<body>
+<main>
+  <h1>WioGreenhouse Control App v0.1</h1>
+
+  <div id="status" class="msg" aria-live="polite">Loading status…</div>
+
+  <label>Relay 1 <input type="checkbox" data-relay="0"></label>
+  <label>Relay 2 <input type="checkbox" data-relay="1"></label>
+  <label>Fan <input type="checkbox" id="fan"></label>
+  <input type="text" id="fanDelay" inputmode="numeric" maxlength="5" placeholder="Delay (0-60000)" aria-label="Fan delay, 0 to 60000">
+  <button id="publish" type="button">Publish hello</button>
+
+  <p id="result" aria-live="polite"></p>
+</main>
+
+<script src="mqtt.min.js"></script>
+<script src="wioapp.js"></script>
+</body>
+</html>

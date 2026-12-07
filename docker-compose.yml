@@ -61,6 +61,13 @@ services:
     depends_on:
       - mqtt5
 
+  web:
+    image: nginx:alpine
+    ports:
+      - "8000:80"
+    volumes:
+      - ./webapp:/usr/share/nginx/html:ro
+
 volumes:
   config:
   data:
