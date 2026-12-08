@@ -144,7 +144,7 @@
 				}
 			],
 			"gridPos": { "x": 0, "y": 9, "w": 8, "h": 8 },
-			"id": 4,
+			"id": 7,
 			"datasource": {
 				"type": "prometheus"
 			}
@@ -167,7 +167,7 @@
 				}
 			],
 			"gridPos": { "x": 16, "y": 9, "w": 8, "h": 8 },
-			"id": 7,
+			"id": 8,
 			"datasource": {
 				"type": "prometheus"
 			}
