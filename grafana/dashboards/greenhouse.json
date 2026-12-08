@@ -130,7 +130,9 @@
 			"title": "Relay 1",
 			"type": "timeseries",
 			"fieldConfig": {
-				"unit": "bool"
+				"defaults": {
+					"unit": "bool"
+				}
 			},
 			"targets": [
 				{
@@ -151,7 +153,9 @@
 			"title": "Fan",
 			"type": "timeseries",
 			"fieldConfig": {
-				"unit": "bool"
+				"defaults": {
+					"unit": "bool"
+				}
 			},
 			"targets": [
 				{
@@ -163,7 +167,7 @@
 				}
 			],
 			"gridPos": { "x": 16, "y": 9, "w": 8, "h": 8 },
-			"id": 6,
+			"id": 7,
 			"datasource": {
 				"type": "prometheus"
 			}
