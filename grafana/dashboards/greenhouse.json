@@ -136,7 +136,7 @@
 			},
 			"targets": [
 				{
-					"expr": "wio_relay{serial=\"$deviceId\"}",
+					"expr": "wio_relay{serial=\"$deviceId\",relayIdx=1}",
 					"legendFormat": "{{serial}}",
 					"range": true,
 					"refId": "A",
@@ -145,6 +145,29 @@
 			],
 			"gridPos": { "x": 0, "y": 9, "w": 8, "h": 8 },
 			"id": 7,
+			"datasource": {
+				"type": "prometheus"
+			}
+		},
+		{
+			"title": "Relay 2",
+			"type": "timeseries",
+			"fieldConfig": {
+				"defaults": {
+					"unit": "bool"
+				}
+			},
+			"targets": [
+				{
+					"expr": "wio_relay{serial=\"$deviceId\",relayIdx=2}",
+					"legendFormat": "{{serial}}",
+					"range": true,
+					"refId": "A",
+					"datasource": { "type": "prometheus" }
+				}
+			],
+			"gridPos": { "x": 8, "y": 9, "w": 8, "h": 8 },
+			"id": 8,
 			"datasource": {
 				"type": "prometheus"
 			}
@@ -167,7 +190,7 @@
 				}
 			],
 			"gridPos": { "x": 16, "y": 9, "w": 8, "h": 8 },
-			"id": 8,
+			"id": 9,
 			"datasource": {
 				"type": "prometheus"
 			}

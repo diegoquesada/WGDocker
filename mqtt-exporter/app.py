@@ -16,7 +16,7 @@ import paho.mqtt.client as mqtt
 temperature_gauge = Gauge('wio_temperature', 'Temperature received from WioLink', ['serial'])
 humidity_gauge = Gauge('wio_humidity', 'Humidity received from WioLink', ['serial'])
 lux_gauge = Gauge('wio_lux', 'Light level received from WioLink', ['serial'])
-relay_gauge = Gauge('wio_relay', 'Relay state received from WioLink', ['serial'])
+relay_gauge = Gauge('wio_relay', 'Relay state received from WioLink', ['serial', 'relayIdx'])
 fan_gauge = Gauge('wio_fan', 'Status of the fan received from WioLink', ['serial'])
 
 # MQTT settings
@@ -75,7 +75,9 @@ def on_message(client, userdata, message):
             relay2 = payload.get('relay2')
             print(f'mqtt-exporter: relays, serial: {serialNo}, relay1: {relay1}, relay2: {relay2}')
             if relay1 is not None:
-                relay_gauge.labels(serial=serialNo).set(relay1)
+                relay_gauge.labels(serial=serialNo, relayIdx=1).set(relay1)
+            if relay2 is not None:
+                relay_gauge.labels(serial=serialNo, relayIdx=2).set(relay2)
         elif topicCategory == 'fans':
             fan1 = payload.get('fan1')
             print(f'mqtt-exporter: fans, serial: {serialNo}, fan1: {fan1}')

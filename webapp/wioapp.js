@@ -103,11 +103,11 @@ async function send(path, okMsg) {
   const fanEl = document.getElementById("fan");
   const delayEl = document.getElementById("fanDelay");
 
-  // Only digits, no more than 60000, no leading zeroes.
+  // Only digits, no more than 15 minutes, no leading zeroes.
   delayEl.addEventListener("input", () => {
     let v = delayEl.value.replace(/\D/g, "");
-    if (Number(v) > 300000) v = "300000";
-    delayEl.value - v.replace(/^0+(?=\d)/, "");
+    if (Number(v) > 15) v = "15";
+    delayEl.value = v.replace(/^0+(?=\d)/, "");
   });
 
   fanEl.addEventListener("change", async () => {
@@ -115,7 +115,7 @@ async function send(path, okMsg) {
     if (delayEl.value === "") {
         delayEl.value = "0";
     }
-    const path = "/setFan?on=" + (on ? "yes&delay=" + delayEl.value : "no");
+    const path = "/setFan?on=" + (on ? "yes&delay=" + delayEl.value * 60000 : "no");
     if (!await send(path, "Fan " + (on ? "on" : "off") + " command sent."))
         fanEl.checked = !on;
   });
