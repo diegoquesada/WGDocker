@@ -130,7 +130,7 @@
 			"title": "Relay 1",
 			"type": "timeseries",
 			"fieldConfig": {
-				"unit": "relay"
+				"unit": "bool"
 			},
 			"targets": [
 				{
@@ -139,21 +139,35 @@
 					"range": true,
 					"refId": "A",
 					"datasource": { "type": "prometheus" }
-				},
+				}
+			],
+			"gridPos": { "x": 0, "y": 9, "w": 8, "h": 8 },
+			"id": 4,
+			"datasource": {
+				"type": "prometheus"
+			}
+		},
+		{
+			"title": "Fan",
+			"type": "timeseries",
+			"fieldConfig": {
+				"unit": "bool"
+			},
+			"targets": [
 				{
-					"expr": "wio_relay{serial=\"$deviceId\"} offset 1d",
-					"legendFormat": "{{serial}} yesterday",
+					"expr": "wio_fan{serial=\"$deviceId\"}",
+					"legendFormat": "{{serial}}",
 					"range": true,
-					"refId": "B",
+					"refId": "A",
 					"datasource": { "type": "prometheus" }
 				}
 			],
 			"gridPos": { "x": 16, "y": 9, "w": 8, "h": 8 },
-			"id": 7,
+			"id": 6,
 			"datasource": {
 				"type": "prometheus"
 			}
-		}
+
 
 	]
 }

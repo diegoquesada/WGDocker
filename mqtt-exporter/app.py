@@ -73,12 +73,12 @@ def on_message(client, userdata, message):
         elif topicCategory == 'relays':
             relay1 = payload.get('relay1')
             relay2 = payload.get('relay2')
-            print(f'app.py: serial: {serialNo}, relay1: {relay1}, relay2: {relay2}')
+            print(f'mqtt-exporter: relays, serial: {serialNo}, relay1: {relay1}, relay2: {relay2}')
             if relay1 is not None:
                 relay_gauge.labels(serial=serialNo).set(relay1)
         elif topicCategory == 'fans':
             fan1 = payload.get('fan1')
-            print(f'app.py: serial: {serialNo}, fan1: {fan1}')
+            print(f'mqtt-exporter: fans, serial: {serialNo}, fan1: {fan1}')
             if fan1 is not None:
                 fan_gauge.labels(serial=serialNo).set(fan1)
     except json.JSONDecodeError:
