@@ -1,6 +1,6 @@
 #
 # mqtt-to-prom.py
-# v0.2
+# v0.3
 # Python script to subscribe to a MQTT topic and make the received data available to Prometheus.
 # The script uses the Paho MQTT client and the Prometheus Python client.
 # (c) 2025 Diego Quesada
@@ -16,11 +16,14 @@ import paho.mqtt.client as mqtt
 temperature_gauge = Gauge('wio_temperature', 'Temperature received from WioLink', ['serial'])
 humidity_gauge = Gauge('wio_humidity', 'Humidity received from WioLink', ['serial'])
 lux_gauge = Gauge('wio_lux', 'Light level received from WioLink', ['serial'])
-relay_gauge = Gauge('wio_relay', 'Relay state received from WioLink', ['serial'])
+relay_gauge = Gauge('wio_relay', 'Relay state received from WioLink', ['serial', 'relayIdx'])
+fan_gauge = Gauge('wio_fan', 'Status of the fan received from WioLink', ['serial'])
 
 # MQTT settings
 MQTT_BROKER = "mqtt5"
-MQTT_TOPIC = "wioLink/+/sensors"
+MQTT_TOPIC_SENSORS = "wioLink/+/sensors"
+MQTT_TOPIC_RELAYS = "wioLink/+/relays"
+MQTT_TOPIC_FANS = "wioLink/+/fans"
 MQTT_PORT = 1883
 MQTT_USER = os.environ['PY_MQTT_USER']
 MQTT_PWD = os.environ['PY_MQTT_PWD']
@@ -28,7 +31,9 @@ MQTT_PWD = os.environ['PY_MQTT_PWD']
 def on_connect(client, userdata, flags, reason_code, properties):
     if reason_code == 0:
         print("mqtt-exporter: Connected to MQTT broker.")
-        client.subscribe(MQTT_TOPIC)
+        client.subscribe(MQTT_TOPIC_SENSORS)
+        client.subscribe(MQTT_TOPIC_RELAYS)
+        client.subscribe(MQTT_TOPIC_FANS)
     else:
         print(f"mqtt-exporter: Failed to connect, error {reason_code}")
 
@@ -68,9 +73,16 @@ def on_message(client, userdata, message):
         elif topicCategory == 'relays':
             relay1 = payload.get('relay1')
             relay2 = payload.get('relay2')
-            print(f'app.py: serial: {serialNo}, relay1: {relay1}, relay2: {relay2}')
+            print(f'mqtt-exporter: relays, serial: {serialNo}, relay1: {relay1}, relay2: {relay2}')
             if relay1 is not None:
-                relay_gauge.labels(serial=serialNo).set(relay1)
+                relay_gauge.labels(serial=serialNo, relayIdx=1).set(relay1)
+            if relay2 is not None:
+                relay_gauge.labels(serial=serialNo, relayIdx=2).set(relay2)
+        elif topicCategory == 'fans':
+            fan1 = payload.get('fan1')
+            print(f'mqtt-exporter: fans, serial: {serialNo}, fan1: {fan1}')
+            if fan1 is not None:
+                fan_gauge.labels(serial=serialNo).set(fan1)
     except json.JSONDecodeError:
         print("Invalid JSON received")
 

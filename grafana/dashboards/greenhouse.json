@@ -6,6 +6,33 @@
 	"time": { "from": "now-14h", "to": "now" },
 	"timezone": "browser",
 	"editable": true,
+	"templating": {
+		"list": [
+			{
+				"allowCustomValue": false,
+				"current": {
+					"text": "c29e0bc7",
+					"value": "c29e0bc7"
+				},
+				"label": "Device ID",
+				"name": "deviceId",
+				"options": [
+					{
+						"selected": true,
+						"text": "c29e0bc7",
+						"value": "c29e0bc7"
+					},
+					{
+						"selected": false,
+						"text": "c29e0b6e",
+						"value": "c29e0b6e"
+					}
+				],
+				"query": "c29e0bc7, c29e0b6e",
+				"type": "custom"
+			}
+		]
+	},
 	"panels": [
 		{
 			"collapsed": false,
@@ -23,14 +50,14 @@
 			},
 			"targets": [
 				{
-					"expr": "wio_temperature{serial=\"c29e0bc7\"}",
+					"expr": "wio_temperature{serial=\"$deviceId\"}",
 					"legendFormat": "{{serial}}",
 					"range": true,
 					"refId": "A",
 					"datasource": { "type": "prometheus" }
 				},
 				{
-					"expr": "wio_temperature{serial=\"c29e0bc7\"} offset 1d",
+					"expr": "wio_temperature{serial=\"$deviceId\"} offset 1d",
 					"legendFormat": "{{serial}} yesterday",
 					"range": true,
 					"refId": "B",
@@ -51,14 +78,14 @@
 			},
 			"targets": [
 				{
-					"expr": "wio_humidity{serial=\"c29e0bc7\"}",
+					"expr": "wio_humidity{serial=\"$deviceId\"}",
 					"legendFormat": "{{serial}}",
 					"range": true,
 					"refId": "A",
 					"datasource": { "type": "prometheus" }
 				},
 				{
-					"expr": "wio_humidity{serial=\"c29e0bc7\"} offset 1d",
+					"expr": "wio_humidity{serial=\"$deviceId\"} offset 1d",
 					"legendFormat": "{{serial}} yesterday",
 					"range": true,
 					"refId": "B",
@@ -79,14 +106,14 @@
 			},
 			"targets": [
 				{
-					"expr": "wio_lux{serial=\"c29e0bc7\"}",
+					"expr": "wio_lux{serial=\"$deviceId\"}",
 					"legendFormat": "{{serial}}",
 					"range": true,
 					"refId": "A",
 					"datasource": { "type": "prometheus" }
 				},
 				{
-					"expr": "wio_lux{serial=\"c29e0bc7\"} offset 1d",
+					"expr": "wio_lux{serial=\"$deviceId\"} offset 1d",
 					"legendFormat": "{{serial}} yesterday",
 					"range": true,
 					"refId": "B",
@@ -100,91 +127,75 @@
 			}
 		},
 		{
-			"title": "Temperature",
+			"title": "Heat Mat",
 			"type": "timeseries",
 			"fieldConfig": {
-				"unit": "celsius"
+				"defaults": {
+					"unit": "bool"
+				}
 			},
 			"targets": [
 				{
-					"expr": "wio_temperature{serial=\"c29e0b6e\"}",
+					"expr": "wio_relay{serial=\"$deviceId\",relayIdx=\"1\"}",
 					"legendFormat": "{{serial}}",
 					"range": true,
 					"refId": "A",
 					"datasource": { "type": "prometheus" }
-				},
-				{
-					"expr": "wio_temperature{serial=\"c29e0b6e\"} offset 1d",
-					"legendFormat": "{{serial}} yesterday",
-					"range": true,
-					"refId": "B",
-					"datasource": { "type": "prometheus" }
 				}
 			],
-			"gridPos": { "x": 0, "y": 8, "w": 8, "h": 8 },
-			"id": 1,
+			"gridPos": { "x": 0, "y": 9, "w": 8, "h": 8 },
+			"id": 7,
 			"datasource": {
 				"type": "prometheus"
 			}
 		},
 		{
-			"title": "Humidity",
+			"title": "Grow lights",
 			"type": "timeseries",
 			"fieldConfig": {
-				"unit": "humidity"
+				"defaults": {
+					"unit": "bool"
+				}
 			},
 			"targets": [
 				{
-					"expr": "wio_humidity{serial=\"c29e0b6e\"}",
+					"expr": "wio_relay{serial=\"$deviceId\",relayIdx=\"2\"}",
 					"legendFormat": "{{serial}}",
 					"range": true,
 					"refId": "A",
 					"datasource": { "type": "prometheus" }
-				},
-				{
-					"expr": "wio_humidity{serial=\"c29e0b6e\"} offset 1d",
-					"legendFormat": "{{serial}} yesterday",
-					"range": true,
-					"refId": "B",
-					"datasource": { "type": "prometheus" }
 				}
 			],
-			"gridPos": { "x": 8, "y": 8, "w": 8, "h": 8 },
-			"id": 2,
+			"gridPos": { "x": 8, "y": 9, "w": 8, "h": 8 },
+			"id": 8,
 			"datasource": {
 				"type": "prometheus"
 			}
 		},
 		{
-			"title": "Lux",
+			"title": "Fan",
 			"type": "timeseries",
 			"fieldConfig": {
-				"unit": "lux"
+				"defaults": {
+					"unit": "bool"
+				}
 			},
 			"targets": [
 				{
-					"expr": "wio_lux{serial=\"c29e0b6e\"}",
+					"expr": "wio_fan{serial=\"$deviceId\"}",
 					"legendFormat": "{{serial}}",
 					"range": true,
 					"refId": "A",
 					"datasource": { "type": "prometheus" }
-				},
-				{
-					"expr": "wio_lux{serial=\"c29e0b6e\"} offset 1d",
-					"legendFormat": "{{serial}} yesterday",
-					"range": true,
-					"refId": "B",
-					"datasource": { "type": "prometheus" }
 				}
 			],
-			"gridPos": { "x": 16, "y": 8, "w": 8, "h": 8 },
-			"id": 3,
+			"gridPos": { "x": 16, "y": 9, "w": 8, "h": 8 },
+			"id": 9,
 			"datasource": {
 				"type": "prometheus"
 			}
+
 		}
-	]
-		},
 	]
 }
 

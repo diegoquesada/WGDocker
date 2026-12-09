@@ -3,7 +3,7 @@ providers:
   - name: 'default'
     folder: 'Main'
     type: file
-    editable: true
+    allowUiUpdates: true
     options:
 #      path: /var/lib/grafana/dashboards
       path: /etc/grafana/provisioning/dashboards

@@ -63,10 +63,12 @@ services:
 
   web:
     image: nginx:alpine
+    container_name: nginx
     ports:
       - "8000:80"
     volumes:
       - ./webapp:/usr/share/nginx/html:ro
+    restart: unless-stopped
 
 volumes:
   config:
