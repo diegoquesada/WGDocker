@@ -127,7 +127,7 @@
 			}
 		},
 		{
-			"title": "Relay 1",
+			"title": "Heat Mat",
 			"type": "timeseries",
 			"fieldConfig": {
 				"defaults": {
@@ -136,7 +136,7 @@
 			},
 			"targets": [
 				{
-					"expr": "wio_relay{serial=\"$deviceId\",relayIdx=1}",
+					"expr": "wio_relay{serial=\"$deviceId\",relayIdx=\"1\"}",
 					"legendFormat": "{{serial}}",
 					"range": true,
 					"refId": "A",
@@ -150,7 +150,7 @@
 			}
 		},
 		{
-			"title": "Relay 2",
+			"title": "Grow lights",
 			"type": "timeseries",
 			"fieldConfig": {
 				"defaults": {
@@ -159,7 +159,7 @@
 			},
 			"targets": [
 				{
-					"expr": "wio_relay{serial=\"$deviceId\",relayIdx=2}",
+					"expr": "wio_relay{serial=\"$deviceId\",relayIdx=\"2\"}",
 					"legendFormat": "{{serial}}",
 					"range": true,
 					"refId": "A",
