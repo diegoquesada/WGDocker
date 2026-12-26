@@ -6,6 +6,7 @@
 	"time": { "from": "now-14h", "to": "now" },
 	"timezone": "browser",
 	"editable": true,
+	"graphTooltip": 1,
 	"templating": {
 		"list": [
 			{
@@ -29,6 +30,29 @@
 					}
 				],
 				"query": "c29e0bc7, c29e0b6e",
+				"type": "custom"
+			},
+			{
+				"allowCustomValue": false,
+				"current": {
+					"text": "c29e0bc7",
+					"value": "c29e0bc7"
+				},
+				"label": "Show Yesterday",
+				"name": "secondDeviceId",
+				"options": [
+					{
+						"selected": true,
+						"text": "Yes",
+						"value": "c29e9bc7"
+					},
+					{
+						"selected": false,
+						"text": "No",
+						"Value": "none"
+					}
+				],
+				"query": "Yes : $deviceId, No: none",
 				"type": "custom"
 			}
 		]
@@ -57,7 +81,7 @@
 					"datasource": { "type": "prometheus" }
 				},
 				{
-					"expr": "wio_temperature{serial=\"$deviceId\"} offset 1d",
+					"expr": "wio_temperature{serial=\"$secondDeviceId\"} offset 1d",
 					"legendFormat": "{{serial}} yesterday",
 					"range": true,
 					"refId": "B",
@@ -85,7 +109,7 @@
 					"datasource": { "type": "prometheus" }
 				},
 				{
-					"expr": "wio_humidity{serial=\"$deviceId\"} offset 1d",
+					"expr": "wio_humidity{serial=\"$secondDeviceId\"} offset 1d",
 					"legendFormat": "{{serial}} yesterday",
 					"range": true,
 					"refId": "B",
@@ -113,7 +137,7 @@
 					"datasource": { "type": "prometheus" }
 				},
 				{
-					"expr": "wio_lux{serial=\"$deviceId\"} offset 1d",
+					"expr": "wio_lux{serial=\"$secondDeviceId\"} offset 1d",
 					"legendFormat": "{{serial}} yesterday",
 					"range": true,
 					"refId": "B",
@@ -143,31 +167,8 @@
 					"datasource": { "type": "prometheus" }
 				}
 			],
-			"gridPos": { "x": 0, "y": 9, "w": 8, "h": 8 },
+			"gridPos": { "x": 0, "y": 9, "w": 8, "h": 5 },
 			"id": 7,
-			"datasource": {
-				"type": "prometheus"
-			}
-		},
-		{
-			"title": "Grow lights",
-			"type": "timeseries",
-			"fieldConfig": {
-				"defaults": {
-					"unit": "bool"
-				}
-			},
-			"targets": [
-				{
-					"expr": "wio_relay{serial=\"$deviceId\",relayIdx=\"2\"}",
-					"legendFormat": "{{serial}}",
-					"range": true,
-					"refId": "A",
-					"datasource": { "type": "prometheus" }
-				}
-			],
-			"gridPos": { "x": 8, "y": 9, "w": 8, "h": 8 },
-			"id": 8,
 			"datasource": {
 				"type": "prometheus"
 			}
@@ -189,12 +190,35 @@
 					"datasource": { "type": "prometheus" }
 				}
 			],
-			"gridPos": { "x": 16, "y": 9, "w": 8, "h": 8 },
+			"gridPos": { "x": 8, "y": 9, "w": 8, "h": 5 },
 			"id": 9,
 			"datasource": {
 				"type": "prometheus"
 			}
 
+		},
+		{
+			"title": "Grow lights",
+			"type": "timeseries",
+			"fieldConfig": {
+				"defaults": {
+					"unit": "bool"
+				}
+			},
+			"targets": [
+				{
+					"expr": "wio_relay{serial=\"$deviceId\",relayIdx=\"2\"}",
+					"legendFormat": "{{serial}}",
+					"range": true,
+					"refId": "A",
+					"datasource": { "type": "prometheus" }
+				}
+			],
+			"gridPos": { "x": 16, "y": 9, "w": 8, "h": 5 },
+			"id": 8,
+			"datasource": {
+				"type": "prometheus"
+			}
 		}
 	]
 }
