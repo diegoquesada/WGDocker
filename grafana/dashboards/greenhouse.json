@@ -2,7 +2,7 @@
 	"title": "Wio Greenhouse",
 	"schemaVersion": 40,
 	"refresh": "15m",
-	"version": 8,
+	"version": 11,
 	"time": { "from": "now-14h", "to": "now" },
 	"timezone": "browser",
 	"editable": true,
@@ -35,25 +35,22 @@
 			{
 				"allowCustomValue": false,
 				"current": {
-					"text": "c29e0bc7",
-					"value": "c29e0bc7"
+					"text": "none",
+					"value": "none"
 				},
 				"label": "Show Yesterday",
 				"name": "secondDeviceId",
 				"options": [
 					{
-						"selected": true,
-						"text": "Yes",
-						"value": "c29e9bc7"
+						"text": "$deviceId",
+						"value": "$deviceId"
 					},
 					{
-						"selected": false,
-						"text": "No",
-						"Value": "none"
+						"text": "none",
+						"value": "none"
 					}
 				],
-				"query": "Yes : $deviceId, No: none",
-				"type": "custom"
+				"type": "switch"
 			}
 		]
 	},
@@ -61,9 +58,60 @@
 		{
 			"collapsed": false,
 			"gridPos": { "x": 0, "y": 0, "w": 24, "h": 1 },
+			"id": 10,
+			"panels": [],
+			"title": "Current State",
+			"type": "row"
+		},
+		{
+			"datasource": {
+				"type": "prometheus",
+				"uid": "PBFA97CFB590B2093"
+			},
+			"fieldConfig": {
+				"defaults": {
+					"color": {
+						"mode": "thresholds"
+					},
+					"mappings": [],
+					"max": 40,
+					"min": 0,
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"color": "green",
+								"value": 0
+							},
+							{
+								"color": "red",
+								"value": 28
+							}
+						]
+					},
+					"unit": "celsius"
+				},
+				"overrides": []
+			},
+			"gridPos": { "x": 0, "y": 0, "w": 8, "h": 5 },
+			"id": 11,
+			"targets": [
+				{
+					"expr": "wio_temperature{serial=\"$deviceId\"}",
+					"legendFormat": "__auto",
+					"range": true,
+					"refId": "A"
+				}
+			],
+			"title": "Temperature",
+			"type": "gauge"
+		},
+		{
+			"collapsed": false,
+			"gridPos": { "x": 0, "y": 6, "w": 24, "h": 1 },
 			"id": 6,
 			"panels": [],
-			"title": "Greenhouse",
+			"title": "Historical",
 			"type": "row"
 		},
 		{
