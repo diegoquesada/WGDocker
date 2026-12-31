@@ -162,6 +162,30 @@
 			"type": "gauge"
 		},
 		{
+			"datasource": {
+				"type": "prometheus",
+				"uid": "PBFA97CFB590B2093"
+			},
+			"fieldConfig": {
+				"defaults": {
+					"unit": "lux"
+				},
+				"overrides": []
+			},
+			"gridPos": { "x": 16, "y": 1, "w": 8, "h": 5 },
+			"id": 12,
+			"targets": [
+				{
+					"expr": "wio_lux{serial=\"$deviceId\"}",
+					"legendFormat": "__auto",
+					"range": true,
+					"refId": "A"
+				}
+			],
+			"title": "Lux",
+			"type": "gauge"
+		},
+		{
 			"collapsed": false,
 			"gridPos": { "x": 0, "y": 6, "w": 24, "h": 1 },
 			"id": 6,
