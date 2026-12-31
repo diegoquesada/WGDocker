@@ -168,6 +168,18 @@
 			},
 			"fieldConfig": {
 				"defaults": {
+					"mappings": [],
+					"max": 10000,
+					"min": 0,
+					"thresholds": {
+						"mode": "absolute",
+						"steps": [
+							{
+								"color": "light-yellow",
+								"value": 0
+							}
+						]
+					},
 					"unit": "lux"
 				},
 				"overrides": []
