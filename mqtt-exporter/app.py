@@ -97,9 +97,9 @@ def on_message(client, userdata, message):
             if fan1 is not None:
                 fan_gauge.labels(serial=serialNo).set(fan1)
     except (json.JSONDecodeError, UnicodeDecodeError):
-        print("mqtt-exporter: Invalid JSON received.")
+        print(f"mqtt-exporter: Invalid JSON received for {serialNo}.")
     except (TypeError, ValueError):
-        print("mqtt-exporter: Invalid metric value received.")
+        print(f"mqtt-exporter: Invalid metric value received for {serialNo}.")
     except Exception as exc:
         print(f"mqtt-exporter: Unexpected MQTT message handling error: {exc}")
 
